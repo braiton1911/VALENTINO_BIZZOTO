@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentino — Matemática y Lengua · 4° B</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFF8EF;
+  --surface:#FFFFFF;
+  --border:#E8D0B0;
+  --text:#2D1A08;
+  --muted:#8A5830;
+  --accent:#D04A1A;
+  --accent-bg:#FEF0E8;
+  --purple:#6A3AB0;
+  --purple-bg:#F3EEFE;
+  --green:#1A7A3A;
+  --green-bg:#E8F6EE;
+  --red-bg:#FDF0EE;
+  --yellow:#B07000;
+  --yellow-bg:#FFF9E0;
+  --decena:#E84040;
+  --decena-bg:#FDF0EE;
+  --unidad:#1A90D0;
+  --unidad-bg:#EBF7FD;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(80,30,0,.10);
+}
+
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAV ── */
+nav{background:var(--surface);border-bottom:2px solid var(--border);padding:0 16px;display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.nav-section{display:flex;align-items:center;gap:6px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);white-space:nowrap;transition:all .15s}
+.nav-section.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-section span{font-size:20px}
+.nav-sub{display:flex;gap:6px;padding:10px 16px;background:var(--accent-bg);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.nav-sub.purple{background:var(--purple-bg);border-bottom-color:#C8A8E8}
+.sub-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .15s}
+.sub-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav-sub.purple .sub-btn.active{background:var(--purple);border-color:var(--purple)}
+
+/* ── PAGES ── */
+.page{display:none;padding:20px 16px;max-width:700px;margin:0 auto}
+.page.active{display:block}
+.page-title{font-size:18px;font-weight:800;margin-bottom:4px}
+.instr{font-size:13px;color:var(--muted);background:var(--accent-bg);border-radius:10px;padding:10px 14px;margin-bottom:16px;line-height:1.5}
+.instr.purple{background:var(--purple-bg)}
+
+/* ── BOTONES ── */
+.btn{padding:11px 26px;border-radius:30px;border:none;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#B03A10;transform:scale(1.03)}
+.btn-primary:active{transform:scale(.97)}
+.btn-sec{background:var(--surface);border:1.5px solid var(--border);color:var(--muted);font-size:13px;padding:8px 18px;border-radius:20px}
+.btn-sec:hover{background:var(--accent-bg)}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:#502890}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+
+/* ── FEEDBACK ── */
+.feedback{padding:12px 16px;border-radius:12px;font-size:15px;font-weight:700;margin-top:12px;display:none;animation:popIn .25s}
+.feedback.show{display:block}
+.fb-ok{background:var(--green-bg);color:var(--green);border:2px solid #80D4A0}
+.fb-nok{background:var(--red-bg);color:#A02020;border:2px solid #F0A090}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── ESTRELLAS ── */
+.star-row{display:flex;gap:6px;margin-bottom:14px}
+.star{font-size:28px;filter:grayscale(1) opacity(.3);transition:all .4s}
+.star.on{filter:none;animation:starPop .3s}
+@keyframes starPop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+/* ═══════════════════════════════
+   MATEMÁTICA
+═══════════════════════════════ */
+
+/* Valor Posicional */
+.legend{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;border:2px solid}
+.chip-d{background:var(--decena-bg);color:#902020;border-color:var(--decena)}
+.chip-u{background:var(--unidad-bg);color:#0A60A0;border-color:var(--unidad)}
+
+.num-gallery{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.num-card{background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius);padding:14px 18px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);min-width:80px}
+.num-card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(80,30,0,.15)}
+.num-card.sel{border-color:var(--accent);background:var(--accent-bg);transform:translateY(-3px)}
+.num-big{font-size:38px;font-weight:900;line-height:1}
+.d-color{color:var(--decena)}
+.u-color{color:var(--unidad)}
+
+.decomp-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;display:none}
+.decomp-title{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.decomp-vis{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dbox{width:60px;height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;border:2.5px solid;flex-direction:column}
+.dbox-d{background:var(--decena-bg);border-color:var(--decena);color:#902020}
+.dbox-u{background:var(--unidad-bg);border-color:var(--unidad);color:#0A60A0}
+.dbox small{font-size:9px;font-weight:700;opacity:.7;text-transform:uppercase;margin-top:2px}
+.decomp-eq{font-size:20px;font-weight:800;color:var(--muted)}
+.decomp-formula{font-size:16px;font-weight:700;color:var(--text);background:var(--yellow-bg);border-radius:8px;padding:8px 14px;display:inline-block;margin-top:4px}
+
+/* Palitos visuales */
+.palitos-area{background:var(--yellow-bg);border:2px dashed #C8A830;border-radius:var(--radius);padding:16px;text-align:center;margin-bottom:14px}
+.palitos-wrap{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.grupo{display:flex;flex-direction:column;align-items:center;gap:4px}
+.grupo-palitos{display:flex;gap:3px}
+.palito{width:9px;height:44px;background:linear-gradient(180deg,#C8810A,#9A6010);border-radius:4px}
+.palito.corto{height:30px;background:linear-gradient(180deg,#D09020,#A07010)}
+.grupo-lbl{font-size:11px;font-weight:700;color:var(--yellow)}
+.palitos-q{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px}
+.num-input{width:80px;font-size:30px;font-weight:900;text-align:center;border:3px solid var(--border);border-radius:10px;padding:6px;font-family:inherit;color:var(--text);background:var(--surface)}
+.num-input:focus{outline:none;border-color:var(--accent)}
+.num-input.correct-in{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.num-input.wrong-in{border-color:#E85555;color:#A02020;background:var(--red-bg);animation:shake .3s}
+
+/* Sumas */
+.op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-bottom:14px}
+.op-card{background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;transition:border-color .2s,background .2s;box-shadow:var(--shadow)}
+.op-card.correct{border-color:var(--green);background:var(--green-bg)}
+.op-card.wrong{border-color:#E85555;background:var(--red-bg);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.op-top{font-size:26px;font-weight:800;color:var(--text);margin-bottom:2px}
+.op-mid{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px}
+.op-sign{font-size:22px;font-weight:900;color:var(--muted)}
+.op-b{font-size:26px;font-weight:800}
+.op-line{height:3px;background:var(--border);border-radius:2px;margin:6px 0}
+.ans-input{width:75px;font-size:26px;font-weight:900;text-align:center;border:2.5px solid var(--border);border-radius:8px;padding:4px;font-family:inherit;color:var(--text);background:var(--bg)}
+.ans-input:focus{outline:none;border-color:var(--accent)}
+.ans-input.ok{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.ans-input.err{border-color:#E85555;background:var(--red-bg);color:#A02020}
+.score-strip{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.score-pill{background:var(--surface);border:1.5px solid var(--border);border-radius:30px;padding:7px 16px;text-align:center;box-shadow:var(--shadow)}
+.score-val{font-size:22px;font-weight:800;color:var(--accent)}
+.score-lbl{font-size:10px;color:var(--muted);font-weight:600}
+
+/* ═══════════════════════════════
+   LENGUA
+═══════════════════════════════ */
+
+/* Fichas */
+.fichas-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;background:var(--yellow-bg);border:2px dashed #C8A830;border-radius:var(--radius);padding:12px;margin-bottom:10px;transition:background .15s}
+.fichas-pool.dragover{background:#FFF0D0;border-color:var(--accent)}
+.ficha{background:var(--surface);border:2.5px solid var(--border);border-radius:10px;padding:9px 16px;font-size:18px;font-weight:700;cursor:grab;user-select:none;transition:all .2s;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.ficha:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 5px 12px rgba(0,0,0,.13);border-color:var(--accent)}
+.ficha:active{cursor:grabbing;transform:scale(.96)}
+.ficha.dragging{opacity:.25}
+.sentence-area{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;background:var(--purple-bg);border:2px solid #C8A8E8;border-radius:var(--radius);padding:12px;margin-bottom:10px;align-items:center;transition:background .15s}
+.sentence-area.dragover{background:#EAE0FC;border-color:var(--purple)}
+.sentence-area .ficha{border-color:var(--purple)}
+.slot-lbl{font-size:12px;font-weight:700;color:var(--purple);margin-bottom:4px}
+.correct-result{background:var(--green-bg);border:2px solid #80D4A0;border-radius:var(--radius);padding:12px;font-size:18px;font-weight:700;color:var(--green);margin-top:8px;display:none;animation:popIn .3s}
+
+/* Vocales */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.word-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;box-shadow:var(--shadow)}
+.word-emoji{font-size:38px;margin-bottom:6px;display:block}
+.word-letters{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.ltr-box{width:36px;height:36px;border-radius:7px;border:2.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;background:var(--bg)}
+.ltr-inp{width:36px;height:36px;border-radius:7px;border:2.5px solid #C8A8E8;text-align:center;font-size:18px;font-weight:900;font-family:inherit;color:var(--purple);background:var(--purple-bg);text-transform:uppercase}
+.ltr-inp:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(106,58,176,.15)}
+.ltr-inp.ok{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.ltr-inp.err{border-color:#E85555;background:var(--red-bg);color:#A02020;animation:shake .3s}
+
+/* Secuencia */
+.seq-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.seq-item{background:var(--surface);border:2.5px solid var(--border);border-radius:var(--radius);padding:12px 16px;cursor:grab;display:flex;align-items:center;gap:12px;transition:all .2s;box-shadow:var(--shadow)}
+.seq-item:hover{border-color:var(--purple);box-shadow:0 4px 12px rgba(106,58,176,.15)}
+.seq-item.dragging{opacity:.25}
+.seq-item.over{border-color:var(--purple);background:var(--purple-bg);transform:scale(1.02)}
+.seq-item.correct-pos{border-color:var(--green);background:var(--green-bg)}
+.seq-badge{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0;transition:background .2s}
+.seq-item.correct-pos .seq-badge{background:var(--green)}
+.seq-part-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--purple);margin-bottom:2px}
+.seq-text{font-size:13px;font-weight:500;line-height:1.4}
+.seq-emoji{font-size:26px;flex-shrink:0}
+
+/* ── CONFETTI overlay ── */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;display:none}
+.conf-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div id="confetti"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-section active" id="nav-mat" onclick="switchSubject('mat')"><span>🧮</span> Matemática</div>
+  <div class="nav-section" id="nav-len" onclick="switchSubject('len')"><span>📚</span> Lengua</div>
+</nav>
+
+<!-- SUB NAV MATEMÁTICA -->
+<div class="nav-sub" id="subnav-mat">
+  <button class="sub-btn active" onclick="switchPage('vp')">🎨 Valor Posicional</button>
+  <button class="sub-btn" onclick="switchPage('palitos')">🪵 Palitos</button>
+  <button class="sub-btn" onclick="switchPage('sumas')">➕➖ Sumas y Restas</button>
+</div>
+
+<!-- SUB NAV LENGUA -->
+<div class="nav-sub purple" id="subnav-len" style="display:none">
+  <button class="sub-btn" onclick="switchPage('fichas')">🃏 Armar Oraciones</button>
+  <button class="sub-btn" onclick="switchPage('vocales')">🔤 Completar Palabras</button>
+  <button class="sub-btn" onclick="switchPage('secuencia')">📖 Secuencia</button>
+</div>
+
+<!-- ══════════════════ PÁGINAS ══════════════════ -->
+
+<!-- VALOR POSICIONAL -->
+<div class="page active" id="page-vp">
+  <div class="page-title">🎨 Valor Posicional</div>
+  <div class="instr">👆 Tocá un número para ver sus decenas y unidades</div>
+  <div class="legend">
+    <span class="chip chip-d">🔴 Rojo = Decena</span>
+    <span class="chip chip-u">🔵 Celeste = Unidad</span>
+  </div>
+  <div class="num-gallery" id="vp-gallery"></div>
+  <div class="decomp-box" id="decomp-box">
+    <div class="decomp-title" id="decomp-title"></div>
+    <div class="decomp-vis" id="decomp-vis"></div>
+    <div class="decomp-formula" id="decomp-formula"></div>
+  </div>
+</div>
+
+<!-- PALITOS -->
+<div class="page" id="page-palitos">
+  <div class="page-title">🪵 Conteo con Palitos</div>
+  <div class="instr">🔵 Los palitos altos son grupos de <strong>10 (decena)</strong>. Los cortos son <strong>unidades</strong>.<br>Contá todo y escribí cuántos hay.</div>
+  <div class="star-row" id="stars-pal"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+  <div class="palitos-area">
+    <div class="palitos-q">¿Cuántos palitos hay en total?</div>
+    <div class="palitos-wrap" id="palitos-wrap"></div>
+    <input class="num-input" type="number" id="palitos-inp" min="0" max="99" placeholder="?">
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkPalitos()">✅ Verificar</button>
+    <button class="btn btn-sec" onclick="newPalitos()">🔀 Nuevo</button>
+  </div>
+  <div class="feedback" id="pal-fb"></div>
+</div>
+
+<!-- SUMAS Y RESTAS -->
+<div class="page" id="page-sumas">
+  <div class="page-title">➕➖ Sumas y Restas</div>
+  <div class="instr">✏️ Resolvé cada operación. Podés usar palitos o fichas para ayudarte. ¡Llegás!</div>
+  <div class="score-strip">
+    <div class="score-pill"><div class="score-val" id="pts">0</div><div class="score-lbl">⭐ Puntos</div></div>
+    <div class="score-pill"><div class="score-val" id="streak">0</div><div class="score-lbl">🔥 Racha</div></div>
+  </div>
+  <div class="star-row" id="stars-sum"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+  <div class="op-grid" id="op-grid"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkSumas()">✅ Verificar</button>
+    <button class="btn btn-sec" onclick="genSumas()">🔀 Nuevas operaciones</button>
+  </div>
+  <div class="feedback" id="sum-fb"></div>
+</div>
+
+<!-- FICHAS / ORACIONES -->
+<div class="page" id="page-fichas">
+  <div class="page-title">🃏 Armar Oraciones</div>
+  <div class="instr purple">Arrastrá las fichas para armar la oración. Podés también tocar una ficha y luego tocar dónde querés ponerla.</div>
+  <div class="star-row" id="stars-fic"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+  <div class="slot-lbl">Fichas disponibles:</div>
+  <div class="fichas-pool" id="fic-pool"></div>
+  <div class="slot-lbl">Tu oración:</div>
+  <div class="sentence-area" id="fic-sent"></div>
+  <div class="btn-row">
+    <button class="btn btn-purple" onclick="checkFichas()">✅ Verificar</button>
+    <button class="btn btn-sec" onclick="newFichas()">🔀 Nueva oración</button>
+  </div>
+  <div class="feedback" id="fic-fb"></div>
+  <div class="correct-result" id="fic-correct"></div>
+</div>
+
+<!-- VOCALES -->
+<div class="page" id="page-vocales">
+  <div class="page-title">🔤 Completar Palabras</div>
+  <div class="instr purple">Escribí la vocal que falta en cada palabra. ¡El dibujito te da la pista!</div>
+  <div class="star-row" id="stars-voc"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+  <div class="word-grid" id="word-grid"></div>
+  <div class="btn-row">
+    <button class="btn btn-purple" onclick="checkVocales()">✅ Verificar</button>
+    <button class="btn btn-sec" onclick="newVocales()">🔀 Nuevas palabras</button>
+  </div>
+  <div class="feedback" id="voc-fb"></div>
+</div>
+
+<!-- SECUENCIA -->
+<div class="page" id="page-secuencia">
+  <div class="page-title">📖 Secuencia del Cuento</div>
+  <div class="instr purple">Arrastrá las partes del cuento en el orden correcto:<br>1️⃣ INICIO → 2️⃣ NUDO → 3️⃣ DESENLACE</div>
+  <div class="star-row" id="stars-seq"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+  <div class="seq-list" id="seq-list"></div>
+  <div class="btn-row">
+    <button class="btn btn-purple" onclick="checkSeq()">✅ Verificar orden</button>
+    <button class="btn btn-sec" onclick="newSeq()">🔀 Nuevo cuento</button>
+  </div>
+  <div class="feedback" id="seq-fb"></div>
+</div>
+
+<script>
+// ════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+function playSound(ok){
+  try{
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.connect(g);g.connect(ac.destination);
+    g.gain.value=.12;
+    if(ok){o.frequency.setValueAtTime(440,ac.currentTime);o.frequency.setValueAtTime(660,ac.currentTime+.12);}
+    else{o.frequency.setValueAtTime(300,ac.currentTime);o.frequency.setValueAtTime(200,ac.currentTime+.1);}
+    o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.stop(ac.currentTime+.35);
+  }catch(e){}
+}
+
+function confetti(){
+  const el=document.getElementById('confetti');
+  el.style.display='block';el.innerHTML='';
+  const colors=['#E85555','#44B86A','#5BB8E8','#FFCC00','#E07020','#AA55DD'];
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');
+    p.className='conf-piece';
+    p.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()*.8}s;width:${8+rnd(0,8)}px;height:${8+rnd(0,8)}px`;
+    el.appendChild(p);
+  }
+  setTimeout(()=>{el.style.display='none';el.innerHTML=''},2500);
+}
+
+function setStars(id,n){
+  const stars=document.querySelectorAll('#'+id+' .star');
+  stars.forEach((s,i)=>{
+    setTimeout(()=>s.classList.toggle('on',i<n),i*150);
+  });
+}
+
+function showFb(id,ok,msg){
+  const el=document.getElementById(id);
+  el.className='feedback show '+(ok?'fb-ok':'fb-nok');
+  el.textContent=msg;
+  if(ok){playSound(true);confetti();}else playSound(false);
+}
+
+// ════════════════════════════════════
+//  NAV
+// ════════════════════════════════════
+let currentSubject='mat';
+let currentPage='vp';
+const matPages=['vp','palitos','sumas'];
+const lenPages=['fichas','vocales','secuencia'];
+
+function switchSubject(s){
+  currentSubject=s;
+  document.getElementById('nav-mat').classList.toggle('active',s==='mat');
+  document.getElementById('nav-len').classList.toggle('active',s==='len');
+  document.getElementById('subnav-mat').style.display=s==='mat'?'flex':'none';
+  document.getElementById('subnav-len').style.display=s==='len'?'flex':'none';
+  const pages=s==='mat'?matPages:lenPages;
+  switchPage(pages[0]);
+}
+
+function switchPage(p){
+  currentPage=p;
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const allBtns=[...document.querySelectorAll('.sub-btn')];
+  allBtns.forEach(b=>b.classList.remove('active'));
+  const labels={vp:'🎨 Valor Posicional',palitos:'🪵 Palitos',sumas:'➕➖ Sumas y Restas',fichas:'🃏 Armar Oraciones',vocales:'🔤 Completar Palabras',secuencia:'📖 Secuencia'};
+  allBtns.forEach(b=>{if(b.textContent.trim()===labels[p]) b.classList.add('active');});
+}
+
+// ════════════════════════════════════
+//  VALOR POSICIONAL (solo D y U)
+// ════════════════════════════════════
+const vpNums=[12,23,34,45,56,67,78,89,14,21,38,47,53,61,72,99,85,43,16,30];
+function initVP(){
+  const g=document.getElementById('vp-gallery');
+  g.innerHTML='';
+  vpNums.forEach(n=>{
+    const d=Math.floor(n/10), u=n%10;
+    const el=document.createElement('div');
+    el.className='num-card';
+    el.innerHTML=`<div class="num-big"><span class="d-color">${d}</span><span class="u-color">${u}</span></div><div style="font-size:11px;color:var(--muted);margin-top:4px">tocame</div>`;
+    el.onclick=()=>showDecomp(n,el);
+    g.appendChild(el);
+  });
+}
+function showDecomp(n,el){
+  document.querySelectorAll('.num-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const d=Math.floor(n/10), u=n%10;
+  const box=document.getElementById('decomp-box');
+  box.style.display='block';
+  document.getElementById('decomp-title').textContent=`El número ${n} tiene:`;
+  document.getElementById('decomp-vis').innerHTML=
+    `<div class="dbox dbox-d">${d}<small>DEC</small></div>
+     <div class="decomp-eq">decenas y</div>
+     <div class="dbox dbox-u">${u}<small>UNI</small></div>
+     <div class="decomp-eq">unidades</div>`;
+  document.getElementById('decomp-formula').textContent=`${n} = ${d*10} + ${u}`;
+  playSound(true);
+}
+
+// ════════════════════════════════════
+//  PALITOS (solo D y U)
+// ════════════════════════════════════
+let palNum=0, palStreak=0;
+function newPalitos(){
+  palNum=rnd(11,39);
+  const d=Math.floor(palNum/10), u=palNum%10;
+  const w=document.getElementById('palitos-wrap');
+  let html='';
+  for(let i=0;i<d;i++){
+    html+='<div class="grupo"><div class="grupo-palitos">';
+    for(let j=0;j<10;j++) html+='<div class="palito"></div>';
+    html+='</div><div class="grupo-lbl">10</div></div>';
+  }
+  if(u>0){
+    html+='<div class="grupo"><div class="grupo-palitos">';
+    for(let j=0;j<u;j++) html+='<div class="palito corto"></div>';
+    html+='</div><div class="grupo-lbl">'+u+'</div></div>';
+  }
+  w.innerHTML=html;
+  const inp=document.getElementById('palitos-inp');
+  inp.value='';inp.className='num-input';
+  document.getElementById('pal-fb').classList.remove('show');
+  document.getElementById('pal-fb').className='feedback';
+}
+function checkPalitos(){
+  const val=parseInt(document.getElementById('palitos-inp').value);
+  const inp=document.getElementById('palitos-inp');
+  if(val===palNum){
+    inp.className='num-input correct-in';
+    palStreak++;setStars('stars-pal',palStreak>=3?3:palStreak>=2?2:1);
+    showFb('pal-fb',true,`🎉 ¡Muy bien Valentino! Son ${palNum} palitos.`);
+  } else {
+    inp.className='num-input wrong-in';
+    palStreak=0;setStars('stars-pal',0);
+    showFb('pal-fb',false,`Contá de nuevo. Hay grupos de 10 y palitos sueltos. ¡Vos podés!`);
+    setTimeout(()=>{inp.className='num-input';},600);
+  }
+}
+
+// ════════════════════════════════════
+//  SUMAS Y RESTAS (solo D y U, max 99)
+// ════════════════════════════════════
+let sumOps=[], sumPts=0, sumStreak=0;
+function genSumas(){
+  sumOps=[];
+  const grid=document.getElementById('op-grid');
+  grid.innerHTML='';
+  for(let i=0;i<6;i++){
+    // solo unidades y decenas, resultado entre 10 y 99
+    const tipo=Math.random()<0.5?'suma':'resta';
+    let a,b;
+    if(tipo==='suma'){
+      a=rnd(10,50); b=rnd(10,Math.min(49,99-a));
+    } else {
+      a=rnd(20,79); b=rnd(10,a-10);
+    }
+    const r=tipo==='suma'?a+b:a-b;
+    sumOps.push({a,b,op:tipo==='suma'?'+':'-',r});
+    const d=document.createElement('div');
+    d.className='op-card'; d.id='opc-'+i;
+    d.innerHTML=`<div class="op-top">${a}</div>
+      <div class="op-mid"><span class="op-sign">${tipo==='suma'?'+':'−'}</span><span class="op-b">${b}</span></div>
+      <div class="op-line"></div>
+      <input class="ans-input" type="number" id="ans-${i}" placeholder="?" min="0" max="99"
+        onkeydown="if(event.key==='Enter'){const nx=document.getElementById('ans-${Math.min(i+1,5)}');if(nx)nx.focus();}">`;
+    grid.appendChild(d);
+  }
+  document.getElementById('sum-fb').className='feedback';
+}
+function checkSumas(){
+  let ok=0;
+  sumOps.forEach((op,i)=>{
+    const inp=document.getElementById('ans-'+i);
+    const card=document.getElementById('opc-'+i);
+    const v=parseInt(inp.value);
+    if(v===op.r){ok++;inp.className='ans-input ok';card.className='op-card correct';}
+    else{inp.className='ans-input err';card.className='op-card wrong';}
+  });
+  sumPts+=ok;
+  if(ok===sumOps.length) sumStreak++;else sumStreak=0;
+  document.getElementById('pts').textContent=sumPts;
+  document.getElementById('streak').textContent=sumStreak;
+  setStars('stars-sum',Math.round((ok/sumOps.length)*3));
+  if(ok===sumOps.length){
+    showFb('sum-fb',true,'🎉 ¡Perfecto! ¡Resolviste todo bien!');
+  } else {
+    showFb('sum-fb',false,`Hiciste bien ${ok} de ${sumOps.length}. ¡Revisá las que están en rojo!`);
+  }
+}
+
+// ════════════════════════════════════
+//  FICHAS MÓVILES
+// ════════════════════════════════════
+const oraciones=[
+  {ws:['El','monstruo','verde','es','amigable'],ok:'El monstruo verde es amigable'},
+  {ws:['La','nena','juega','en','el','parque'],ok:'La nena juega en el parque'},
+  {ws:['El','perro','come','huesos','grandes'],ok:'El perro come huesos grandes'},
+  {ws:['Mamá','cocina','sopa','de','verduras'],ok:'Mamá cocina sopa de verduras'},
+  {ws:['El','gato','duerme','en','el','sillón'],ok:'El gato duerme en el sillón'},
+  {ws:['Los','niños','cantan','una','canción'],ok:'Los niños cantan una canción'},
+  {ws:['La','mariposa','vuela','muy','alto'],ok:'La mariposa vuela muy alto'},
+];
+let curOracion=null, activeFicha=null;
+
+function newFichas(){
+  curOracion=oraciones[rnd(0,oraciones.length-1)];
+  const words=[...curOracion.ws].sort(()=>Math.random()-.5);
+  const pool=document.getElementById('fic-pool');
+  const sent=document.getElementById('fic-sent');
+  pool.innerHTML=''; sent.innerHTML='';
+  activeFicha=null;
+  words.forEach(w=>pool.appendChild(mkFicha(w,'pool')));
+  document.getElementById('fic-fb').className='feedback';
+  document.getElementById('fic-correct').style.display='none';
+}
+
+function mkFicha(word, from){
+  const f=document.createElement('div');
+  f.className='ficha'; f.textContent=word; f.dataset.word=word; f.dataset.from=from;
+  f.draggable=true;
+  f.addEventListener('dragstart',e=>{activeFicha=f;f.classList.add('dragging');e.dataTransfer.setData('text',word+':'+from);});
+  f.addEventListener('dragend',()=>f.classList.remove('dragging'));
+  // touch/click fallback
+  f.addEventListener('click',()=>fichaClick(f,from));
+  return f;
+}
+
+function fichaClick(f,from){
+  if(activeFicha===f){activeFicha=null;f.style.outline='';return;}
+  if(activeFicha){
+    // move activeFicha to opposite area
+    moveFicha(activeFicha);
+    activeFicha=null;
+    return;
+  }
+  activeFicha=f;
+  f.style.outline='3px solid var(--accent)';
+}
+
+function moveFicha(f){
+  f.style.outline='';
+  const from=f.dataset.from;
+  const toId=from==='pool'?'fic-sent':'fic-pool';
+  const toFrom=from==='pool'?'sent':'pool';
+  f.dataset.from=toFrom;
+  document.getElementById(toId).appendChild(mkFicha(f.dataset.word,toFrom));
+  f.remove();
+}
+
+['fic-pool','fic-sent'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('dragover');});
+  el.addEventListener('dragleave',()=>el.classList.remove('dragover'));
+  el.addEventListener('drop',e=>{
+    e.preventDefault();el.classList.remove('dragover');
+    const [word,from]=e.dataTransfer.getData('text').split(':');
+    const toFrom=id==='fic-pool'?'pool':'sent';
+    if(from===toFrom) return;
+    if(activeFicha) activeFicha.remove();
+    el.appendChild(mkFicha(word,toFrom));
+    activeFicha=null;
+  });
+});
+
+function checkFichas(){
+  const words=[...document.getElementById('fic-sent').querySelectorAll('.ficha')].map(f=>f.dataset.word).join(' ');
+  const ok=words===curOracion.ok;
+  setStars('stars-fic',ok?3:words.split(' ').length>0?1:0);
+  if(ok){
+    showFb('fic-fb',true,'🎉 ¡Excelente! Armaste la oración perfectamente.');
+    document.getElementById('fic-correct').style.display='none';
+  } else {
+    showFb('fic-fb',false,'Revisá el orden de las fichas. ¡Casi!');
+    const cr=document.getElementById('fic-correct');
+    cr.style.display='block';
+    cr.textContent='✅ La oración es: '+curOracion.ok;
+  }
+}
+
+// ════════════════════════════════════
+//  VOCALES
+// ════════════════════════════════════
+const palabrasAll=[
+  {e:'🌳',w:'ARBOL',g:[1,4]},{e:'🏠',w:'CASA',g:[1,3]},{e:'🐱',w:'GATO',g:[1,3]},
+  {e:'🌺',w:'FLOR',g:[2]},{e:'🍎',w:'MANZANA',g:[1,3,5]},{e:'👁️',w:'OJO',g:[0,2]},
+  {e:'🌙',w:'LUNA',g:[1,3]},{e:'🐶',w:'PERRO',g:[1,4]},{e:'🦋',w:'MARIPOSA',g:[1,3,5,7]},
+  {e:'🌊',w:'MAR',g:[1]},{e:'🎵',w:'MUSICA',g:[1,4]},{e:'🦁',w:'LEON',g:[1,3]},
+  {e:'🌮',w:'MESA',g:[1,3]},{e:'🎨',w:'PINCEL',g:[1,3]},{e:'🍌',w:'BANANA',g:[1,3,5]},
+  {e:'🐸',w:'SAPO',g:[1,3]},{e:'🌻',w:'GIRASOL',g:[1,3,5]},{e:'🦅',w:'AGUILA',g:[0,2,4]},
+];
+let curVocales=[];
+function newVocales(){
+  curVocales=[...palabrasAll].sort(()=>Math.random()-.5).slice(0,6);
+  const g=document.getElementById('word-grid');
+  g.innerHTML='';
+  curVocales.forEach((pw,wi)=>{
+    const card=document.createElement('div');
+    card.className='word-card';
+    let html=`<span class="word-emoji">${pw.e}</span><div class="word-letters">`;
+    for(let i=0;i<pw.w.length;i++){
+      if(pw.g.includes(i)){
+        html+=`<input class="ltr-inp" type="text" maxlength="1" data-wi="${wi}" data-li="${i}" data-c="${pw.w[i]}"
+          oninput="this.value=this.value.toUpperCase();autoNext(this,${wi},${i})">`;
+      } else {
+        html+=`<div class="ltr-box">${pw.w[i]}</div>`;
+      }
+    }
+    html+='</div>';
+    card.innerHTML=html;
+    g.appendChild(card);
+  });
+  document.getElementById('voc-fb').className='feedback';
+}
+function autoNext(el,wi,li){
+  if(el.value.length===1){
+    const next=document.querySelector(`[data-wi="${wi}"][data-li="${li+1}"]`);
+    if(next) next.focus();
+    else{
+      const nextWi=document.querySelector(`[data-wi="${wi+1}"]`);
+      if(nextWi) nextWi.focus();
+    }
+  }
+}
+function checkVocales(){
+  const inputs=document.querySelectorAll('.ltr-inp');
+  let ok=0,tot=inputs.length;
+  inputs.forEach(inp=>{
+    if(inp.value===inp.dataset.c){inp.className='ltr-inp ok';ok++;}
+    else{inp.className='ltr-inp err';}
+  });
+  setStars('stars-voc',Math.round((ok/tot)*3));
+  if(ok===tot) showFb('voc-fb',true,'🎉 ¡Perfecto! ¡Completaste todas las vocales!');
+  else showFb('voc-fb',false,`Completaste ${ok} de ${tot}. ¡Revisá las que están en rojo!`);
+  setTimeout(()=>inputs.forEach(i=>{if(i.classList.contains('err')) i.className='ltr-inp';}),800);
+}
+
+// ════════════════════════════════════
+//  SECUENCIA CUENTO
+// ════════════════════════════════════
+const cuentos=[
+  {parts:[
+    {o:0,e:'🌅',l:'INICIO',t:'Había una vez un monstruo verde que vivía en el bosque y no tenía amigos.'},
+    {o:1,e:'😢',l:'NUDO',t:'Un día intentó hablar con los niños del pueblo, pero todos tenían miedo.'},
+    {o:2,e:'🎉',l:'DESENLACE',t:'Una niña valiente lo conoció y todos se hicieron amigos. ¡El monstruo fue muy feliz!'},
+  ]},
+  {parts:[
+    {o:0,e:'🐕',l:'INICIO',t:'Tobi era un perro que vivía con una familia muy cariñosa en el barrio.'},
+    {o:1,e:'😟',l:'NUDO',t:'Un día, Tobi salió corriendo y se perdió lejos de su casa.'},
+    {o:2,e:'🏠',l:'DESENLACE',t:'Los niños del barrio lo buscaron y lo encontraron. ¡Tobi volvió a casa!'},
+  ]},
+  {parts:[
+    {o:0,e:'🌱',l:'INICIO',t:'En un jardín había una semilla pequeña que quería convertirse en flor.'},
+    {o:1,e:'🌧️',l:'NUDO',t:'Pasaron días sin sol y la semilla pensó que nunca iba a crecer.'},
+    {o:2,e:'🌸',l:'DESENLACE',t:'Llegó el sol y la semilla creció hasta ser la flor más hermosa del jardín.'},
+  ]},
+  {parts:[
+    {o:0,e:'🐝',l:'INICIO',t:'Maya la abeja vivía en una colmena muy alegre llena de flores.'},
+    {o:1,e:'🌪️',l:'NUDO',t:'Una tormenta destruyó la colmena y Maya tuvo que buscar un nuevo hogar.'},
+    {o:2,e:'🏡',l:'DESENLACE',t:'Con ayuda de sus amigos, construyeron una colmena nueva y más grande.'},
+  ]},
+];
+let curSeq=null, seqDrag=null;
+function newSeq(){
+  curSeq=cuentos[rnd(0,cuentos.length-1)];
+  const parts=[...curSeq.parts].sort(()=>Math.random()-.5);
+  const list=document.getElementById('seq-list');
+  list.innerHTML='';
+  parts.forEach((p,i)=>{
+    const item=document.createElement('div');
+    item.className='seq-item';item.draggable=true;item.dataset.o=p.o;
+    item.innerHTML=`<div class="seq-badge">${i+1}</div><div class="seq-emoji">${p.e}</div><div><div class="seq-part-label">${p.l}</div><div class="seq-text">${p.t}</div></div>`;
+    item.addEventListener('dragstart',()=>{seqDrag=item;item.classList.add('dragging');});
+    item.addEventListener('dragend',()=>{item.classList.remove('dragging');seqDrag=null;});
+    item.addEventListener('dragover',e=>{e.preventDefault();item.classList.add('over');});
+    item.addEventListener('dragleave',()=>item.classList.remove('over'));
+    item.addEventListener('drop',e=>{
+      e.preventDefault();item.classList.remove('over');
+      if(!seqDrag||seqDrag===item) return;
+      const items=[...list.querySelectorAll('.seq-item')];
+      const fi=items.indexOf(seqDrag),ti=items.indexOf(item);
+      if(fi<ti) list.insertBefore(seqDrag,item.nextSibling);
+      else list.insertBefore(seqDrag,item);
+      renumberSeq();
+    });
+    // touch swap
+    item.addEventListener('click',()=>seqTap(item));
+    list.appendChild(item);
+  });
+  document.getElementById('seq-fb').className='feedback';
+}
+let tappedSeq=null;
+function seqTap(item){
+  if(!tappedSeq){tappedSeq=item;item.style.outline='3px solid var(--purple)';return;}
+  if(tappedSeq===item){tappedSeq=null;item.style.outline='';return;}
+  const list=document.getElementById('seq-list');
+  const items=[...list.querySelectorAll('.seq-item')];
+  const ai=items.indexOf(tappedSeq),bi=items.indexOf(item);
+  const aNext=tappedSeq.nextSibling;
+  list.insertBefore(tappedSeq,ai<bi?item.nextSibling:item);
+  list.insertBefore(item,aNext);
+  tappedSeq.style.outline='';tappedSeq=null;
+  renumberSeq();
+}
+function renumberSeq(){
+  document.querySelectorAll('.seq-item').forEach((c,i)=>c.querySelector('.seq-badge').textContent=i+1);
+}
+function checkSeq(){
+  const items=[...document.querySelectorAll('.seq-item')];
+  const orders=items.map(c=>parseInt(c.dataset.o));
+  const allOk=orders.every((v,i)=>v===i);
+  items.forEach((c,i)=>c.classList.toggle('correct-pos',orders[i]===i));
+  renumberSeq();
+  setStars('stars-seq',allOk?3:orders[0]===0?1:0);
+  if(allOk) showFb('seq-fb',true,'🎉 ¡Muy bien! ¡Ordenaste el cuento perfectamente!');
+  else showFb('seq-fb',false,'Revisá el orden. INICIO primero, NUDO en el medio y DESENLACE al final.');
+}
+
+// ════════ INIT ════════
+initVP();
+genSumas();
+newPalitos();
+newFichas();
+newVocales();
+newSeq();
+</script>
+</body>
+</html>
